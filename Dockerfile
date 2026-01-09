@@ -1,0 +1,19 @@
+# ใช้ Base Image Go ล่าสุด
+FROM golang:1.21-alpine as builder
+
+WORKDIR /app
+
+COPY go.mod go.sum ./
+RUN go mod download
+
+COPY . .
+# Build binary ชื่อ server
+RUN go build -o server .
+
+# ใช้ Image เล็กสำหรับ Run
+FROM alpine:latest
+WORKDIR /root/
+COPY --from=builder /app/server .
+
+EXPOSE 8080
+CMD ["./server"]

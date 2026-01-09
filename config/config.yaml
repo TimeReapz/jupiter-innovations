@@ -1,0 +1,5 @@
+server:
+  port: "8080"
+
+firebase:
+  project_id: "YOUR_PROJECT_ID"
